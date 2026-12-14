@@ -19,13 +19,17 @@ to 4d2e604 (mesh hash dbac7c47, 6/6 previews); CTest 4/4; `tests/cinema_flat_tes
       only to an existing sink (PipeWire otherwise falls back to the desktop sink: also affects the
       Videos app, library.c - not yet fixed there). A/V measured at decoder output: -1..-9 ms mean
       after 50 ms compensation. tests/cinema_decoder_test.py 17/17.
-- [ ] M6 Watch Party adapter (approved: XR-panel Python, websockets 11.0.3). Done: dependency review
-      (OSV none, BSD-3-Clause), hash-pinned isolated venv (addons/watch-party-adapter/install.sh ->
-      local/watch-party-adapter/venv), validated server runs from a private copy on 127.0.0.1:16101
-      with the validated venv (read-only). TODO: watch_party_adapter.py (join, clock, apply state,
-      drift, local actions via cinema.sock user_seq, loopback media proxy so capability URLs never
-      reach Loft/argv/logs, reconnect, 1002/1008/4001, media change, revoked capability, graceful
-      exit) and two-client sync tests with measured skew.
+- [x] M6 Watch Party adapter (2026-12-14): implemented and accepted on LocalNet offline (LD_PRELOAD
+      network guard, 0 non-LAN attempts). Two independent Loft clients + late joiner + reference
+      client: inter-client skew p95 3-44 ms (start, resume, seek, late join, reconnect); injected
+      1 s drift corrected in 0.04 s; 10-minute run: no cumulative drift (trend <= 6.4 ms/10 min).
+      Code is on the LOCAL branch `feature/watch-party-adapter` (not pushed: this repository is
+      public and the adapter documents the Watch Party and Loft socket protocols) - owner decision
+      needed; bundle backup in backups/claude-watch-party-2026-12-14/. Measurements: loft
+      docs/cinema/watch-party-sync-measurements-2026-12-14.json.
+- [x] Videos-app desktop-sink fallback fixed (loft 96801ac) with regression test.
+- [x] Offline-first LAN operation is a permanent requirement (adapter refuses non-LAN origins
+      unless overridden; live test fails on any non-LAN connection attempt).
 - [ ] M7: voice zoning by room (`scripts/xr-voice.py` routes by 3 m distance and would leak through
       the cinema wall); **multiplayer spawn collision**: two users joining at the same moment spawn
       at (0.9, 1.6), one camera inside the other's head (found 2026-12-13, flat client).
