@@ -1,0 +1,4 @@
+# Watch Party adapter (XR panel). Same version as the validated Watch Party server (322e967).
+# Installed only into the adapter's own venv by install.sh; never into system Python.
+websockets==11.0.3 \
+    --hash=sha256:6681ba9e7f8f3b19440921e99efbb40fc89f26cd71bf539e45d8c8a25c976dc6

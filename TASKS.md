@@ -15,7 +15,17 @@ to 4d2e604 (mesh hash dbac7c47, 6/6 previews); CTest 4/4; `tests/cinema_flat_tes
 - [ ] M5 decoder helper **process** (approved). Licence review before choosing the decoder build
       (Ubuntu FFmpeg is `--enable-gpl`; loft has no LICENSE yet); process separation alone does not
       settle obligations.
-- [ ] M6 Watch Party adapter per `/ai/intel-xr-prototype/integrations/watch-party/` (rev 322e967).
+- [x] M5 decoder helper (loft 6317b4a): FFmpeg CLI, seek/pause/position/duration/end/recovery, audio
+      only to an existing sink (PipeWire otherwise falls back to the desktop sink: also affects the
+      Videos app, library.c - not yet fixed there). A/V measured at decoder output: -1..-9 ms mean
+      after 50 ms compensation. tests/cinema_decoder_test.py 17/17.
+- [ ] M6 Watch Party adapter (approved: XR-panel Python, websockets 11.0.3). Done: dependency review
+      (OSV none, BSD-3-Clause), hash-pinned isolated venv (addons/watch-party-adapter/install.sh ->
+      local/watch-party-adapter/venv), validated server runs from a private copy on 127.0.0.1:16101
+      with the validated venv (read-only). TODO: watch_party_adapter.py (join, clock, apply state,
+      drift, local actions via cinema.sock user_seq, loopback media proxy so capability URLs never
+      reach Loft/argv/logs, reconnect, 1002/1008/4001, media change, revoked capability, graceful
+      exit) and two-client sync tests with measured skew.
 - [ ] M7: voice zoning by room (`scripts/xr-voice.py` routes by 3 m distance and would leak through
       the cinema wall); **multiplayer spawn collision**: two users joining at the same moment spawn
       at (0.9, 1.6), one camera inside the other's head (found 2026-12-13, flat client).
