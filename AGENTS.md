@@ -42,13 +42,17 @@ the old one (no Resizable BAR on this Arc: two encoders at once exhausted CPU-vi
 frames carry tracking timestamps. ALVR server core: wired mode with Wi-Fi fallback, AIMD
 congestion response, UDP pacing, bounded queues, EINTR retry, IDR de-dup. Quest Touch
 controllers (poses, buttons, haptics). Several headsets per PC (one runtime instance each).
-alvr_render changes live as 17 idempotent `scripts/apply-*.py` helpers because alvr_render is a
+alvr_render changes live as 19 idempotent `scripts/apply-*.py` helpers because alvr_render is a
 pinned checkout (order in TASKS.md).
 
 Config layers: repo defaults `config/xr-build.json`; workstation overrides
 `config/xr-build.local.json` (gitignored; the panel saves `android.usb_stay_awake` there); ALVR
 session `~/.config/alvr/session.json`; diagnostics are env vars / request files on the service.
 Commit map: `docs/commit-classification.md`.
+
+GPU (since 2026-11-12): Intel Arc Pro B60 (`xe` KMD, ReBAR on). Its VAAPI driver is the isolated
+iHD 26.3.2 runtime in `local/media-runtime`, scoped to intel-xr-monado by a systemd drop-in
+(`docs/b60-media-runtime.md`); never upgrade the system media stack (the AI services share it).
 
 ## Add-ons
 `addons/xr-control-panel/` is an optional, separately installed web UI (multi-headset management,

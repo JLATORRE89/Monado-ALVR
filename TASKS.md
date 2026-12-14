@@ -1,3 +1,39 @@
+## B60 RUNTIME RECOVERY (2026-12-13) — resume here
+
+**Root cause** of "intel-xr-monado inactive since Dec 10": not a Dec 10 event. Since the Arc Pro
+B60 (Battlemage `8086:e211`, `xe` KMD) replaced the A750 on 2026-11-12, every boot crashed 3x then
+hit the start limit: system iHD 24.1.0 cannot init Battlemage/xe (`vaInitialize` 18) ->
+`EncodePipeline::Create` returned nullptr -> `Encoder::present` dereferenced it (Encoder.cpp:420,
+addr2line on the exact deployed binary). Deployed binary was current (step 18); no missed patch,
+no undeployed fix, one GPU / one render node (Vulkan and VAAPI cannot disagree), unit file
+unchanged. ReBAR is now on (32 GiB visible VRAM): the step-15 SIGBUS root cause is gone.
+Audit log: `/ai/intel-xr-prototype/logs/2026-12-13_20-10_claude-b60-startup-audit.md`.
+
+**Fixes (committed separately):**
+- 87b4ccb59 companion step 19 (`apply-alvr-render-encoder-guard.py`; alvr_render snapshot 39c9a0a):
+  no null-encoder deref; bounded retry (1..60 s, 8 attempts), ENCODER_UNAVAILABLE / _DISABLED /
+  _RECOVERED. Test `tests/intel-xr/test_encoder_retry.py`. Live failure injection (system driver):
+  8 attempts, no fault, RSS +44 KB/140 s, app kept running, SIGTERM unchanged.
+- df43b1297 isolated media runtime (`scripts/install-xr-media-runtime.sh`, docs/b60-media-runtime.md):
+  iHD 26.3.2 / gmmlib 22.10.1 / libva + drm + x11 2.24.1 unpacked into `local/media-runtime`,
+  drop-in for intel-xr-monado only. No system package changed.
+
+**Verification:** reconstruction audit with 19 helpers: tree 8d2f4ae4 == working alvr_render
+39c9a0a^{tree}, second run patches nothing; fresh configure + build of Monado rc=0 (only the 2
+upstream Eigen warnings). Real B60 encodes outside Monado decode correctly (H.264 54.9 dB, HEVC
+56.9 dB PSNR, 360/360 frames, hw == sw decode). Deployed monado-service sha256 a80fc3c3... ==
+build. Live service since 2026-12-13 20:20:45: all media libraries mapped from the isolated copy,
+HEVC 76 Mbit/s 72 fps encoder open, ~4000 frames (IDR + P) encoded with hello_xr, no faults, no
+xe errors, RSS flat, 13 AI services unchanged. Loft at 4d2e604: build 0 warnings, CTest 3/3,
+flat-client smoke PASS, OpenXR session focused on the live runtime.
+
+**Open:**
+- [ ] Headset (USB + Wi-Fi) streaming on the B60 — Quest not attached; procedure in
+      loft `docs/CINEMA_PLAN.md` section 5.
+- [ ] A750 + iHD 26.3.2: unverified (hardware not installed).
+- [ ] Known idle pacing bug still floods "Frame late" without a client (see below).
+- [ ] Rollback binary: `backups/claude-b60-2026-12-13/monado-service.pre-step19`.
+
 ## OPEN TASKS (2026-10-01) — resume here after the reboot
 
 After a reboot: the runtime service starts by itself; start the Loft with
@@ -17,7 +53,7 @@ State: step 17 head prediction (Codex), FOV margin 10 % (6913355dd), step 18 pip
 - [ ] Fix `alvr_target_calc_frame_pacing` (target_alvr_comp.cpp): `+ 8` / `+ 16` are nanoseconds
       (meant ms), and with no client it schedules every frame "now" (idle "late by 8.33 ms" flood).
 - [ ] After any alvr_render change: re-run the reconstruction audit (procedure in CONSOLIDATION
-      RESULT below; 18 steps, tree 918f0593 today), then release the claim in the handoff.
+      RESULT below; 19 steps since 2026-12-13, tree 8d2f4ae4), then release the claim in the handoff.
 
 ### Platform / runtime
 - [ ] Enable Above 4G Decoding + Re-Size BAR in the BIOS (user; good moment is this reboot). Root
