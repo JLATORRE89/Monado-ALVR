@@ -1,11 +1,17 @@
 ## LOFT CINEMA (loft `feature/loft-cinema`, 2026-12-13) — in progress
 
 Plan and progress table: loft `docs/CINEMA_PLAN.md`. Commits (not on main, branch not pushed):
-614bc74 M1 room modules / world / engine seam; 39002e0 M2 door + M3 cinema + M7 (part).
+614bc74 M1 room modules / world / engine seam; 39002e0 M2 door + M3 cinema + M7 (part); 8dd3027 M4 local playback.
 Verified (automated + flat-screen + OpenXR startup; **no headset**): apartment-only byte-identical
 to 4d2e604 (mesh hash dbac7c47, 6/6 previews); CTest 4/4; `tests/cinema_flat_test.py` 10/10;
 `flat_client_smoke` PASS; OpenXR session focused on the B60 runtime with both rooms.
-- [ ] M4 screen media: frames into `room_screen_frame` (path exists, standby only).
+- [x] M4 local playback (8dd3027): `cinema play|pause|stop` (control file / flat stdin) through the
+      existing ffmpeg player process; `tests/cinema_playback_test.py` 11/11 (WebM VP8/Opus, MP4
+      H.264/AAC); OpenXR control-file play on the live runtime. Audio routing and A/V sync not verified.
+- [x] World walking could tunnel through a closed door on a large step: fixed (sub-stepped,
+      connected regions; world test). Cinema walkthrough `tests/cinema_flat_test.py` 10/10.
+- [ ] Shared code library contribution: candidates evaluated (loft `docs/REUSABLE_COMPONENTS.md`);
+      blocked: library location/rules not found on this host; loft repo has no LICENSE.
 - [ ] M5 decoder helper **process** (approved). Licence review before choosing the decoder build
       (Ubuntu FFmpeg is `--enable-gpl`; loft has no LICENSE yet); process separation alone does not
       settle obligations.
