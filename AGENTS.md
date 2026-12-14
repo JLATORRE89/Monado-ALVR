@@ -54,6 +54,11 @@ GPU (since 2026-11-12): Intel Arc Pro B60 (`xe` KMD, ReBAR on). Its VAAPI driver
 iHD 26.3.2 runtime in `local/media-runtime`, scoped to intel-xr-monado by a systemd drop-in
 (`docs/b60-media-runtime.md`); never upgrade the system media stack (the AI services share it).
 
+## Loft Cinema / Watch Party (private)
+The Loft (private repository, branch `feature/loft-cinema`) holds the cinema, its decoder helper and
+the optional Watch Party adapter (`addons/watch-party-adapter/`). Do not add Watch Party client code,
+API details or the Loft's control-socket protocol to this public repository.
+
 ## Add-ons
 `addons/xr-control-panel/` is an optional, separately installed web UI (multi-headset management,
 captures, runtime controls). The runtime must never depend on it; see its README.

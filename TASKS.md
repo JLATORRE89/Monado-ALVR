@@ -19,14 +19,12 @@ to 4d2e604 (mesh hash dbac7c47, 6/6 previews); CTest 4/4; `tests/cinema_flat_tes
       only to an existing sink (PipeWire otherwise falls back to the desktop sink: also affects the
       Videos app, library.c - not yet fixed there). A/V measured at decoder output: -1..-9 ms mean
       after 50 ms compensation. tests/cinema_decoder_test.py 17/17.
-- [x] M6 Watch Party adapter (2026-12-14): implemented and accepted on LocalNet offline (LD_PRELOAD
-      network guard, 0 non-LAN attempts). Two independent Loft clients + late joiner + reference
-      client: inter-client skew p95 3-44 ms (start, resume, seek, late join, reconnect); injected
-      1 s drift corrected in 0.04 s; 10-minute run: no cumulative drift (trend <= 6.4 ms/10 min).
-      Code is on the LOCAL branch `feature/watch-party-adapter` (not pushed: this repository is
-      public and the adapter documents the Watch Party and Loft socket protocols) - owner decision
-      needed; bundle backup in backups/claude-watch-party-2026-12-14/. Measurements: loft
-      docs/cinema/watch-party-sync-measurements-2026-12-14.json.
+- [x] M6 Watch Party adapter (2026-12-14): accepted on LocalNet offline (network guard, 0 non-LAN
+      attempts); two independent Lofts + late joiner: skew p95 3-44 ms; 10-minute run: no cumulative
+      drift. By owner decision the adapter lives ONLY in the private loft repository
+      (feature/loft-cinema, addons/watch-party-adapter/); its install files were removed from this
+      public repository (history not rewritten). Local branch feature/watch-party-adapter and the
+      bundle in backups/claude-watch-party-2026-12-14/ are kept as the migration source.
 - [x] Videos-app desktop-sink fallback fixed (loft 96801ac) with regression test.
 - [x] Offline-first LAN operation is a permanent requirement (adapter refuses non-LAN origins
       unless overridden; live test fails on any non-LAN connection attempt).
