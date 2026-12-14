@@ -25,6 +25,8 @@ to 4d2e604 (mesh hash dbac7c47, 6/6 previews); CTest 4/4; `tests/cinema_flat_tes
       (feature/loft-cinema, addons/watch-party-adapter/); its install files were removed from this
       public repository (history not rewritten). Local branch feature/watch-party-adapter and the
       bundle in backups/claude-watch-party-2026-12-14/ are kept as the migration source.
+      Migration done 2026-12-14: loft feature/loft-cinema e3fb092 (relocation 49d2f83); acceptance
+      rerun from the new location PASS (offline, 10 min). Headset acceptance still open.
 - [x] Videos-app desktop-sink fallback fixed (loft 96801ac) with regression test.
 - [x] Offline-first LAN operation is a permanent requirement (adapter refuses non-LAN origins
       unless overridden; live test fails on any non-LAN connection attempt).
