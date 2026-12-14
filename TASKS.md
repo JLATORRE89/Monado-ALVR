@@ -1,3 +1,25 @@
+## LOFT CINEMA (loft `feature/loft-cinema`, 2026-12-13) — in progress
+
+Plan and progress table: loft `docs/CINEMA_PLAN.md`. Commits (not on main, branch not pushed):
+614bc74 M1 room modules / world / engine seam; 39002e0 M2 door + M3 cinema + M7 (part).
+Verified (automated + flat-screen + OpenXR startup; **no headset**): apartment-only byte-identical
+to 4d2e604 (mesh hash dbac7c47, 6/6 previews); CTest 4/4; `tests/cinema_flat_test.py` 10/10;
+`flat_client_smoke` PASS; OpenXR session focused on the B60 runtime with both rooms.
+- [ ] M4 screen media: frames into `room_screen_frame` (path exists, standby only).
+- [ ] M5 decoder helper **process** (approved). Licence review before choosing the decoder build
+      (Ubuntu FFmpeg is `--enable-gpl`; loft has no LICENSE yet); process separation alone does not
+      settle obligations.
+- [ ] M6 Watch Party adapter per `/ai/intel-xr-prototype/integrations/watch-party/` (rev 322e967).
+- [ ] M7: voice zoning by room (`scripts/xr-voice.py` routes by 3 m distance and would leak through
+      the cinema wall); **multiplayer spawn collision**: two users joining at the same moment spawn
+      at (0.9, 1.6), one camera inside the other's head (found 2026-12-13, flat client).
+- [ ] M8 Quest acceptance (deferred until the headset is attached): door, seating both rows, comfort,
+      screen size, frame time with both rooms (105 970 static triangles).
+- Note: the door leaf seen from the cinema is lit by the apartment's lighting (slightly bright).
+
+### Backlog (unchanged)
+- [ ] Idle frame-pacing "Frame late" flood without a client (`alvr_target_calc_frame_pacing`).
+
 ## B60 RUNTIME RECOVERY (2026-12-13) — resume here
 
 **Root cause** of "intel-xr-monado inactive since Dec 10": not a Dec 10 event. Since the Arc Pro
